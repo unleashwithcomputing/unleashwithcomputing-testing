@@ -1,0 +1,10 @@
+{
+  "id": "backend-basic-server",
+  "title": "Basic Express Server",
+  "language": "javascript",
+  "entry": "server.js",
+  "provider": "local",
+  "tests": "./private-tests",
+  "lesson": "lesson-10",
+  "version": "1.0.0"
+}

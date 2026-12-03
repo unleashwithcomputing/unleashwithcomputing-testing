@@ -1,0 +1,10 @@
+{
+  "id": "backend-authentication",
+  "title": "Authentication with Hashed Passwords",
+  "language": "javascript",
+  "entry": "server.js",
+  "provider": "local",
+  "tests": "./private-tests",
+  "lesson": "lesson-13",
+  "version": "1.0.0"
+}

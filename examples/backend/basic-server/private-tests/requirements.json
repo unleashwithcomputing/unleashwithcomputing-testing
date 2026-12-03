@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "lesson": "10-backend-basic-server",
+  "lab": "backend-basic-server",
+  "requirements": [
+    {
+      "id": "basic-001",
+      "name": "Is a Node.js backend project",
+      "description": "The submission includes a package.json and a server entry file.",
+      "points": 5,
+      "hint": "Create package.json with npm init, then create server.js.",
+      "check": {
+        "type": "backend",
+        "subtype": "backendProject"
+      }
+    },
+    {
+      "id": "basic-002",
+      "name": "Depends on express",
+      "description": "Express is declared in package.json dependencies.",
+      "points": 5,
+      "hint": "Install express with: npm install express",
+      "check": {
+        "type": "backend",
+        "subtype": "dependency",
+        "dependencies": ["express"]
+      }
+    },
+    {
+      "id": "basic-003",
+      "name": "Declares a start script",
+      "description": "package.json declares a \"start\" script.",
+      "points": 5,
+      "hint": "Add \"scripts\": { \"start\": \"node server.js\" } to package.json.",
+      "check": {
+        "type": "backend",
+        "subtype": "script",
+        "name": "start"
+      }
+    },
+    {
+      "id": "basic-004",
+      "name": "The server starts",
+      "description": "The server process boots and begins listening on the test port.",
+      "points": 10,
+      "hint": "Call app.listen(process.env.PORT, ...) at the end of your server.",
+      "check": {
+        "type": "backend",
+        "subtype": "server"
+      }
+    },
+    {
+      "id": "basic-005",
+      "name": "GET / returns a welcome message",
+      "description": "GET / responds with JSON containing the message \"Hello, world!\".",
+      "points": 10,
+      "hint": "Add app.get('/', ...) and respond with res.json({ message: 'Hello, world!' }).",
+      "check": {
+        "type": "backend",
+        "subtype": "request",
+        "method": "GET",
+        "path": "/",
+        "expect": {
+          "status": 200,
+          "json": true,
+          "body": { "message": "Hello, world!" }
+        }
+      }
+    },
+    {
+      "id": "basic-006",
+      "name": "GET /users lists users",
+      "description": "GET /users responds with 200 and a JSON array.",
+      "points": 10,
+      "hint": "Keep the users in an array and respond with res.json(users).",
+      "check": {
+        "type": "backend",
+        "subtype": "request",
+        "method": "GET",
+        "path": "/users",
+        "expect": {
+          "status": 200,
+          "json": true
+        }
+      }
+    },
+    {
+      "id": "basic-007",
+      "name": "GET /users/:id returns one user",
+      "description": "GET /users/1 responds with the user whose id is 1.",
+      "points": 10,
+      "hint": "Read the id with req.params.id and find the matching user.",
+      "check": {
+        "type": "backend",
+        "subtype": "request",
+        "method": "GET",
+        "path": "/users/1",
+        "expect": {
+          "status": 200,
+          "body": { "id": 1 }
+        }
+      }
+    },
+    {
+      "id": "basic-008",
+      "name": "GET /users/999 returns 404",
+      "description": "A missing user returns a 404 status.",
+      "points": 10,
+      "hint": "When no user matches, respond with res.status(404).json({...}).",
+      "check": {
+        "type": "backend",
+        "subtype": "request",
+        "method": "GET",
+        "path": "/users/999",
+        "expect": {
+          "status": 404
+        }
+      }
+    },
+    {
+      "id": "basic-009",
+      "name": "POST /users creates a user",
+      "description": "POST /users with a JSON body creates a user and returns 201.",
+      "points": 15,
+      "hint": "Read the body from req.body (after app.use(express.json())) and respond with res.status(201).json(user).",
+      "check": {
+        "type": "backend",
+        "subtype": "request",
+        "method": "POST",
+        "path": "/users",
+        "body": { "name": "Carol" },
+        "expect": {
+          "status": 201,
+          "body": { "name": "Carol" }
+        }
+      }
+    },
+    {
+      "id": "basic-010",
+      "name": "The app parses JSON request bodies",
+      "description": "The app registers the express.json() middleware.",
+      "points": 10,
+      "hint": "Call app.use(express.json()) before your routes.",
+      "check": {
+        "type": "backend",
+        "subtype": "middleware",
+        "module": "express.json"
+      }
+    }
+  ]
+}

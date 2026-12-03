@@ -1,0 +1,37 @@
+{
+  "requirements": [
+    {
+      "id": "html-001",
+      "category": "HTML",
+      "topic": "Headings",
+      "difficulty": "beginner",
+      "learningObjective": "Create a primary page heading.",
+      "estimatedTime": 3,
+      "name": "Page contains exactly one heading",
+      "description": "Use one h1 element.",
+      "hint": "Every page should have one primary heading.",
+      "points": 5,
+      "check": {
+        "type": "count",
+        "selector": "h1",
+        "equals": 1
+      }
+    },
+    {
+      "id": "html-002",
+      "category": "HTML",
+      "topic": "Navigation Structure",
+      "difficulty": "beginner",
+      "learningObjective": "Create correctly nested navigation links.",
+      "estimatedTime": 5,
+      "name": "Navigation contains correctly nested links",
+      "description": "Navigation links should be placed inside a list within the nav element.",
+      "hint": "Use the structure nav > ul > li > a.",
+      "points": 5,
+      "check": {
+        "type": "structure",
+        "selector": "nav > ul > li > a"
+      }
+    }
+  ]
+}

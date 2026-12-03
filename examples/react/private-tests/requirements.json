@@ -1,0 +1,262 @@
+{
+  "version": 1,
+  "lesson": "08-react-fundamentals",
+  "lab": "react-greeting-app",
+  "requirements": [
+    {
+      "id": "react-001",
+      "name": "App renders JSX",
+      "description": "The App component renders JSX instead of a plain string.",
+      "points": 5,
+      "hint": "Return a JSX element from the component, e.g. <main>...</main>.",
+      "check": {
+        "type": "react",
+        "subtype": "renders",
+        "component": "src/App.jsx"
+      }
+    },
+    {
+      "id": "react-002",
+      "name": "App shows a heading",
+      "description": "The App component renders a heading with the text \"Greeting App\".",
+      "points": 5,
+      "hint": "Add <h1>Greeting App</h1> to the rendered output.",
+      "check": {
+        "type": "react",
+        "subtype": "hasHeading",
+        "component": "src/App.jsx",
+        "expect": { "text": "Greeting App" }
+      }
+    },
+    {
+      "id": "react-003",
+      "name": "Typing updates the input",
+      "description": "Typing into the #name input updates the controlled component state.",
+      "points": 10,
+      "hint": "Use value={name} and onChange={(e) => setName(e.target.value)}.",
+      "check": {
+        "type": "react",
+        "subtype": "type",
+        "component": "src/App.jsx",
+        "selector": "#name",
+        "value": "Ada",
+        "expect": { "selector": "#name", "value": "Ada" }
+      }
+    },
+    {
+      "id": "react-004",
+      "name": "Submitting the form greets the user",
+      "description": "Submitting the form after typing a name shows \"Hello <name>\".",
+      "points": 10,
+      "hint": "Handle onSubmit on the form and render the message in #message.",
+      "check": {
+        "type": "react",
+        "subtype": "submit",
+        "component": "src/App.jsx",
+        "values": { "#name": "Ada" },
+        "expect": { "text": "Hello Ada" }
+      }
+    },
+    {
+      "id": "react-005",
+      "name": "Clicking the counter increments it",
+      "description": "Clicking the #counter button increments the displayed count.",
+      "points": 10,
+      "hint": "Keep count in state and update it in the button's onClick handler.",
+      "check": {
+        "type": "react",
+        "subtype": "click",
+        "component": "src/App.jsx",
+        "selector": "#counter",
+        "expect": { "text": "Count: 1" }
+      }
+    },
+    {
+      "id": "react-006",
+      "name": "Users load on mount",
+      "description": "The Users component fetches /api/users when it mounts and renders the returned names.",
+      "points": 10,
+      "hint": "Call fetch in a useEffect with an empty dependency array.",
+      "check": {
+        "type": "react",
+        "subtype": "loadsOnMount",
+        "component": "src/Users.jsx",
+        "fetch": {
+          "/api/users": {
+            "body": [
+              { "id": 1, "name": "Alice" },
+              { "id": 2, "name": "Bob" }
+            ]
+          }
+        },
+        "expect": { "text": "Alice" }
+      }
+    },
+    {
+      "id": "react-007",
+      "name": "Fetch mock serves the right data",
+      "description": "The mocked /api/users route returns the declared body.",
+      "points": 5,
+      "hint": "The fetch assertion mocks the declared routes; the component must fetch that URL.",
+      "check": {
+        "type": "react",
+        "subtype": "fetch",
+        "component": "src/Users.jsx",
+        "fetch": {
+          "/api/users": {
+            "body": [{ "id": 1, "name": "Bob" }]
+          }
+        },
+        "expect": { "text": "Bob" }
+      }
+    },
+    {
+      "id": "react-008",
+      "name": "Project depends on React",
+      "description": "The lab declares react and react-dom in its package.json dependencies.",
+      "points": 5,
+      "hint": "Add react and react-dom to the dependencies in package.json.",
+      "check": {
+        "type": "react",
+        "subtype": "dependency",
+        "dependencies": ["react", "react-dom"]
+      }
+    },
+    {
+      "id": "react-009",
+      "name": "App component exists",
+      "description": "The lab includes an App component that exports a function.",
+      "points": 5,
+      "hint": "Create src/App.jsx exporting a function component as default.",
+      "check": {
+        "type": "react",
+        "subtype": "component",
+        "component": "src/App.jsx"
+      }
+    },
+    {
+      "id": "react-010",
+      "name": "App uses an effect",
+      "description": "The App component imports and calls useEffect.",
+      "points": 5,
+      "hint": "Import useEffect from react and call it inside the component, e.g. useEffect(() => { ... }, []).",
+      "check": {
+        "type": "react",
+        "subtype": "effect",
+        "component": "src/App.jsx"
+      }
+    },
+    {
+      "id": "react-011",
+      "name": "Effects include a dependency array",
+      "description": "Every useEffect call passes a dependency array as its second argument.",
+      "points": 5,
+      "hint": "Pass a second argument to useEffect, e.g. useEffect(() => { ... }, []) or useEffect(() => { ... }, [count]).",
+      "check": {
+        "type": "react",
+        "subtype": "dependencyArray",
+        "component": "src/App.jsx"
+      }
+    },
+    {
+      "id": "react-012",
+      "name": "An effect returns a cleanup function",
+      "description": "At least one effect in App returns a cleanup function.",
+      "points": 5,
+      "hint": "Return a function from the effect callback, e.g. useEffect(() => { ... return () => { ... }; }, []).",
+      "check": {
+        "type": "react",
+        "subtype": "cleanup",
+        "component": "src/App.jsx"
+      }
+    },
+    {
+      "id": "react-013",
+      "name": "Custom hook exists",
+      "description": "src/hooks/useCounter.js exports a use* function that calls React hooks.",
+      "points": 10,
+      "hint": "Create src/hooks/useCounter.js exporting a function named useCounter that calls at least one hook such as useState or useEffect.",
+      "check": {
+        "type": "react",
+        "subtype": "customHook",
+        "component": "src/hooks/useCounter.js"
+      }
+    },
+    {
+      "id": "react-014",
+      "name": "App imports the expected modules",
+      "description": "The App component imports react and the useCounter custom hook.",
+      "points": 5,
+      "hint": "Add import statements for react and ./hooks/useCounter.",
+      "check": {
+        "type": "react",
+        "subtype": "imports",
+        "component": "src/App.jsx",
+        "expect": ["react", "./hooks/useCounter"]
+      }
+    },
+    {
+      "id": "react-015",
+      "name": "Hook file exists",
+      "description": "The custom hook file src/hooks/useCounter.js exists.",
+      "points": 5,
+      "hint": "Create the file src/hooks/useCounter.js.",
+      "check": {
+        "type": "react",
+        "subtype": "fileExists",
+        "path": "src/hooks/useCounter.js"
+      }
+    },
+    {
+      "id": "react-016",
+      "name": "Hooks folder exists",
+      "description": "The project has a src/hooks folder for custom hooks.",
+      "points": 5,
+      "hint": "Create the folder src/hooks and put custom hooks inside it.",
+      "check": {
+        "type": "react",
+        "subtype": "folderExists",
+        "path": "src/hooks"
+      }
+    },
+    {
+      "id": "react-017",
+      "name": "About route exists",
+      "description": "RoutedApp declares a route with the path /about.",
+      "points": 10,
+      "hint": "Add <Route path=\"/about\" element={...} /> inside <Routes>.",
+      "check": {
+        "type": "react",
+        "subtype": "route",
+        "component": "src/RoutedApp.jsx",
+        "path": "/about"
+      }
+    },
+    {
+      "id": "react-018",
+      "name": "Dynamic user route exists",
+      "description": "RoutedApp declares a parameterized route /users/:id.",
+      "points": 10,
+      "hint": "Add <Route path=\"/users/:id\" element={...} /> and read the parameter with useParams().",
+      "check": {
+        "type": "react",
+        "subtype": "routeParam",
+        "component": "src/RoutedApp.jsx",
+        "path": "/users/:id"
+      }
+    },
+    {
+      "id": "react-019",
+      "name": "About link exists",
+      "description": "RoutedApp renders a Link or NavLink pointing at /about.",
+      "points": 5,
+      "hint": "Add <Link to=\"/about\"> or <NavLink to=\"/about\"> to the navigation.",
+      "check": {
+        "type": "react",
+        "subtype": "navLink",
+        "component": "src/RoutedApp.jsx",
+        "expect": "/about"
+      }
+    }
+  ]
+}

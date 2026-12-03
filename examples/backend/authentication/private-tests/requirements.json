@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "lesson": "13-backend-authentication",
+  "lab": "backend-authentication",
+  "requirements": [
+    {
+      "id": "auth-001",
+      "name": "Is a Node.js backend project",
+      "description": "The submission includes a package.json and a server entry file.",
+      "points": 5,
+      "hint": "Create package.json with npm init, then create server.js.",
+      "check": {
+        "type": "backend",
+        "subtype": "backendProject"
+      }
+    },
+    {
+      "id": "auth-002",
+      "name": "Depends on bcryptjs",
+      "description": "bcryptjs is declared in package.json dependencies.",
+      "points": 5,
+      "hint": "Install bcryptjs with: npm install bcryptjs",
+      "check": {
+        "type": "backend",
+        "subtype": "dependency",
+        "dependencies": ["bcryptjs"]
+      }
+    },
+    {
+      "id": "auth-003",
+      "name": "Hashes passwords before storing them",
+      "description": "The auth module calls a bcrypt hashing function (hash or hashSync).",
+      "points": 20,
+      "hint": "In auth.js, use bcrypt.hashSync(password, 10) or bcrypt.hash(password, 10).",
+      "check": {
+        "type": "backend",
+        "subtype": "passwordHash",
+        "path": "auth.js"
+      }
+    },
+    {
+      "id": "auth-004",
+      "name": "auth.js exports a hashing function",
+      "description": "auth.js exports a hashPassword function.",
+      "points": 5,
+      "hint": "Export the function with module.exports = { hashPassword }.",
+      "check": {
+        "type": "backend",
+        "subtype": "export",
+        "path": "auth.js",
+        "name": "hashPassword"
+      }
+    },
+    {
+      "id": "auth-005",
+      "name": "auth.js loads at runtime",
+      "description": "auth.js loads in a child process and exports something.",
+      "points": 5,
+      "hint": "Make sure auth.js has no syntax errors and no top-level server code.",
+      "check": {
+        "type": "backend",
+        "subtype": "module",
+        "path": "auth.js"
+      }
+    },
+    {
+      "id": "auth-006",
+      "name": "Registration succeeds",
+      "description": "POST /register creates a user and returns 201.",
+      "points": 10,
+      "hint": "Add app.post('/register', ...) and respond with res.status(201).json(...).",
+      "check": {
+        "type": "backend",
+        "subtype": "authentication",
+        "register": {
+          "path": "/register",
+          "body": { "username": "alice", "password": "secret" },
+          "expect": { "status": 201 }
+        },
+        "login": {
+          "path": "/login",
+          "body": { "username": "alice", "password": "secret" },
+          "expect": { "status": 200 }
+        },
+        "token": { "from": "body", "path": "token" }
+      }
+    },
+    {
+      "id": "auth-007",
+      "name": "Login rejects wrong passwords",
+      "description": "Logging in with a wrong password is rejected.",
+      "points": 10,
+      "hint": "Compare the password with bcrypt.compareSync(password, user.hash); respond with 401 when it fails.",
+      "check": {
+        "type": "backend",
+        "subtype": "authentication",
+        "register": {
+          "path": "/register",
+          "body": { "username": "bob", "password": "secret" },
+          "expect": { "status": 201 }
+        },
+        "login": {
+          "path": "/login",
+          "body": { "username": "bob", "password": "wrong" },
+          "expect": { "status": 401 }
+        }
+      }
+    },
+    {
+      "id": "auth-008",
+      "name": "Authenticated requests work",
+      "description": "After logging in, the token grants access to GET /profile.",
+      "points": 20,
+      "hint": "Read the Authorization header, extract the Bearer token, and respond with the profile (or 401 when absent).",
+      "check": {
+        "type": "backend",
+        "subtype": "authentication",
+        "register": {
+          "path": "/register",
+          "body": { "username": "carol", "password": "secret" },
+          "expect": { "status": 201 }
+        },
+        "login": {
+          "path": "/login",
+          "body": { "username": "carol", "password": "secret" },
+          "expect": { "status": 200 }
+        },
+        "token": { "from": "body", "path": "token" },
+        "then": {
+          "method": "GET",
+          "path": "/profile",
+          "expect": { "status": 200 }
+        }
+      }
+    },
+    {
+      "id": "auth-009",
+      "name": "The server starts",
+      "description": "The server process boots and begins listening.",
+      "points": 5,
+      "hint": "Call app.listen(process.env.PORT, ...).",
+      "check": {
+        "type": "backend",
+        "subtype": "server"
+      }
+    }
+  ]
+}

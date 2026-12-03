@@ -1,0 +1,10 @@
+{
+  "id": "backend-rest-crud",
+  "title": "REST CRUD API",
+  "language": "javascript",
+  "entry": "server.js",
+  "provider": "local",
+  "tests": "./private-tests",
+  "lesson": "lesson-12",
+  "version": "1.0.0"
+}

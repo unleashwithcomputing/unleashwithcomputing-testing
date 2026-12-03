@@ -1,0 +1,11 @@
+{
+  "name": "backend-basic-server",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}

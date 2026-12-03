@@ -1,0 +1,39 @@
+{
+  "name": "unleashwithcomputing-testing",
+  "version": "1.4.0",
+  "description": "A lightweight testing framework for the UNLEASHWITHCOMPUTING Full Stack Software Engineering Bootcamp.",
+  "type": "module",
+  "main": "index.js",
+  "bin": {
+    "unleashwithcomputing-test": "./bin/unleashwithcomputing-test.js"
+  },
+  "scripts": {
+    "test": "node ./bin/unleashwithcomputing-test.js"
+  },
+  "keywords": [
+    "unleashwithcomputing",
+    "testing",
+    "education",
+    "html",
+    "css",
+    "javascript",
+    "backend",
+    "node",
+    "express"
+  ],
+  "author": "Yahya Mohamed",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "dependencies": {
+    "@babel/parser": "^8.0.4",
+    "@babel/traverse": "^8.0.4",
+    "@babel/types": "^8.0.4",
+    "bcryptjs": "^3.0.2",
+    "cheerio": "^1.2.0",
+    "esbuild": "^0.28.1",
+    "express": "^5.1.0",
+    "jsdom": "^29.1.1",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-router-dom": "^7.18.2"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "lesson": "12-backend-rest-crud",
+  "lab": "backend-rest-crud",
+  "requirements": [
+    {
+      "id": "crud-001",
+      "name": "Registers all CRUD routes",
+      "description": "The app registers GET, POST, PUT, and DELETE routes for /items.",
+      "points": 10,
+      "hint": "Add app.get('/items', ...), app.post('/items', ...), app.put('/items/:id', ...), and app.delete('/items/:id', ...).",
+      "check": {
+        "type": "backend",
+        "subtype": "route",
+        "path": "/items",
+        "method": "GET"
+      }
+    },
+    {
+      "id": "crud-002",
+      "name": "Supports creating items",
+      "description": "The app registers POST /items.",
+      "points": 10,
+      "hint": "Add app.post('/items', ...) and respond with res.status(201).json(item).",
+      "check": {
+        "type": "backend",
+        "subtype": "route",
+        "path": "/items",
+        "method": "POST"
+      }
+    },
+    {
+      "id": "crud-003",
+      "name": "Supports updating items",
+      "description": "The app registers PUT /items/:id.",
+      "points": 10,
+      "hint": "Add app.put('/items/:id', ...).",
+      "check": {
+        "type": "backend",
+        "subtype": "route",
+        "path": "/items/:id",
+        "method": "PUT"
+      }
+    },
+    {
+      "id": "crud-004",
+      "name": "Supports deleting items",
+      "description": "The app registers DELETE /items/:id.",
+      "points": 10,
+      "hint": "Add app.delete('/items/:id', ...).",
+      "check": {
+        "type": "backend",
+        "subtype": "route",
+        "path": "/items/:id",
+        "method": "DELETE"
+      }
+    },
+    {
+      "id": "crud-005",
+      "name": "Performs the full CRUD lifecycle",
+      "description": "Create an item, read it back, update it, delete it, and confirm it is gone.",
+      "points": 30,
+      "hint": "Create returns 201 with the new item (including its id); update returns 200; delete returns 204; reading the deleted item returns 404.",
+      "check": {
+        "type": "backend",
+        "subtype": "crud",
+        "steps": [
+          {
+            "method": "POST",
+            "path": "/items",
+            "body": { "name": "Apple", "price": 3 },
+            "expect": { "status": 201 },
+            "capture": { "id": "body.id" }
+          },
+          {
+            "method": "GET",
+            "path": "/items/{id}",
+            "expect": { "status": 200, "body": { "name": "Apple" } }
+          },
+          {
+            "method": "PUT",
+            "path": "/items/{id}",
+            "body": { "price": 5 },
+            "expect": { "status": 200, "body": { "price": 5 } }
+          },
+          {
+            "method": "DELETE",
+            "path": "/items/{id}",
+            "expect": { "status": 204 }
+          },
+          {
+            "method": "GET",
+            "path": "/items/{id}",
+            "expect": { "status": 404 }
+          }
+        ]
+      }
+    },
+    {
+      "id": "crud-006",
+      "name": "The server starts",
+      "description": "The server process boots and begins listening.",
+      "points": 5,
+      "hint": "Call app.listen(process.env.PORT, ...).",
+      "check": {
+        "type": "backend",
+        "subtype": "server"
+      }
+    }
+  ]
+}

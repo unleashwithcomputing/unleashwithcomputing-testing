@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "lesson": "11-backend-express-api",
+  "lab": "backend-express-api",
+  "requirements": [
+    {
+      "id": "api-001",
+      "name": "Registers a root route",
+      "description": "The app registers a GET route for /.",
+      "points": 10,
+      "hint": "Add app.get('/', ...) to server.js.",
+      "check": {
+        "type": "backend",
+        "subtype": "route",
+        "path": "/",
+        "method": "GET"
+      }
+    },
+    {
+      "id": "api-002",
+      "name": "Registers a users route",
+      "description": "The router registers a GET route for its list endpoint.",
+      "points": 10,
+      "hint": "Add router.get('/', ...) to users-router.js.",
+      "check": {
+        "type": "backend",
+        "subtype": "route",
+        "file": "users-router.js",
+        "path": "/",
+        "method": "GET"
+      }
+    },
+    {
+      "id": "api-003",
+      "name": "Supports a parameterized user route",
+      "description": "The router registers a GET route with a dynamic :id segment.",
+      "points": 10,
+      "hint": "Add router.get('/:id', ...) to users-router.js.",
+      "check": {
+        "type": "backend",
+        "subtype": "route",
+        "file": "users-router.js",
+        "path": "/:id",
+        "method": "GET"
+      }
+    },
+    {
+      "id": "api-004",
+      "name": "Creates a router file",
+      "description": "users-router.js creates a router with express.Router().",
+      "points": 10,
+      "hint": "In users-router.js, call const router = express.Router().",
+      "check": {
+        "type": "backend",
+        "subtype": "router",
+        "path": "users-router.js"
+      }
+    },
+    {
+      "id": "api-005",
+      "name": "Router declares the expected routes",
+      "description": "The router file registers GET / and GET /:id.",
+      "points": 10,
+      "hint": "Use router.get('/', ...) and router.get('/:id', ...) inside the router file.",
+      "check": {
+        "type": "backend",
+        "subtype": "router",
+        "path": "users-router.js",
+        "routes": [
+          { "method": "GET", "path": "/" },
+          { "method": "GET", "path": "/:id" }
+        ]
+      }
+    },
+    {
+      "id": "api-006",
+      "name": "Parses JSON bodies",
+      "description": "The app registers the express.json() middleware.",
+      "points": 10,
+      "hint": "Call app.use(express.json()) in server.js.",
+      "check": {
+        "type": "backend",
+        "subtype": "middleware",
+        "module": "express.json"
+      }
+    },
+    {
+      "id": "api-007",
+      "name": "Registers custom middleware before routes",
+      "description": "The app registers the logRequests middleware before the / route.",
+      "points": 10,
+      "hint": "Import logRequests from ./middleware and call app.use(logRequests) before your routes.",
+      "check": {
+        "type": "backend",
+        "subtype": "middleware",
+        "module": "middleware",
+        "before": "/"
+      }
+    },
+    {
+      "id": "api-008",
+      "name": "The server starts",
+      "description": "The server process boots and begins listening.",
+      "points": 5,
+      "hint": "Call app.listen(process.env.PORT, ...).",
+      "check": {
+        "type": "backend",
+        "subtype": "server"
+      }
+    },
+    {
+      "id": "api-009",
+      "name": "GET /users works end to end",
+      "description": "GET /users responds with 200 and a JSON array.",
+      "points": 15,
+      "hint": "Respond with res.json(users) from the route or router.",
+      "check": {
+        "type": "backend",
+        "subtype": "request",
+        "method": "GET",
+        "path": "/users",
+        "expect": {
+          "status": 200,
+          "json": true
+        }
+      }
+    },
+    {
+      "id": "api-010",
+      "name": "POST /users works end to end",
+      "description": "POST /users with a JSON body returns 201.",
+      "points": 15,
+      "hint": "Read req.body (with express.json()) and respond with res.status(201).json(user).",
+      "check": {
+        "type": "backend",
+        "subtype": "request",
+        "method": "POST",
+        "path": "/users",
+        "body": { "name": "Carol" },
+        "expect": {
+          "status": 201
+        }
+      }
+    }
+  ]
+}

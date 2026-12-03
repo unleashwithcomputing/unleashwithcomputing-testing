@@ -1,0 +1,10 @@
+{
+  "id": "backend-express-api",
+  "title": "Express API with Routers and Middleware",
+  "language": "javascript",
+  "entry": "server.js",
+  "provider": "local",
+  "tests": "./private-tests",
+  "lesson": "lesson-11",
+  "version": "1.0.0"
+}
