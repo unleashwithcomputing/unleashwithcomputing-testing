@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/unleash-with-computing-horizontal-logo.png" alt="UNLEASH WITH COMPUTING" width="800">
+</p>
+
 # unleashwithcomputing-testing
 
 > A lightweight HTML, CSS, JavaScript, React, and Node.js/Express backend testing framework for the [UNLEASHWITHCOMPUTING](https://unleashwithcomputing.com) Full Stack Software Engineering Bootcamp.
